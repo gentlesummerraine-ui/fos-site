@@ -150,7 +150,7 @@
 
 <section id="verdict">
   <div class="wrap">
-    <div class="part"><b>Verdict</b> · Read under FOS v1.0</div>
+    <div class="part"><b>Verdict</b> · Read under FOS v1.1</div>
     <h2>The instrument</h2>
     <div class="instrument">
       <div class="gauge">
@@ -198,9 +198,8 @@
 <footer>
   <div class="wrap">
     <div class="privacy">NOTHING ENTERED HERE LEAVES THIS PAGE · NO STORAGE · NO NETWORK · NO ANALYTICS</div>
-    <p>This scorecard implements the health and governance instruments of <a href="./">The Fractional Operating Standard</a> (FOS v1.0) — the free, published doctrine for running a fractional practice: the full audit anchors, the four-tier response rules, the renewal clock, and the value ledger.</p>
-    <p>A full reference implementation conforming to FOS v1.0 is maintained as FEOS, the Fractional Executive Operating System.</p>
-    <p style="color:var(--faint);font-size:12px;margin-top:14px">FOS v1.0 · © 2026 Raine Townsend · Free to share unmodified, with attribution.</p>
+    <p>This scorecard implements the health and governance instruments of <a href="./">The Fractional Operating Standard</a> (FOS v1.1) — the free, published doctrine for running a fractional practice: the audit dimensions and weights, the four-tier response rules, the renewal clock, and the value ledger.</p>
+    <p style="color:var(--faint);font-size:12px;margin-top:14px">FOS v1.1 · © 2026 Raine Townsend · Free to share unmodified, with attribution.</p>
   </div>
 </footer>
 
@@ -255,12 +254,12 @@ function gsBandText(v,b){
 }
 function compute(){
   var done=Object.keys(scores).length===DIMS.length, hc=null;
-  if(done){ var s=0; DIMS.forEach(function(d){ s+=scores[d.id]*d.w; }); hc=Math.round(s/(TOTAL_W*10)*100); }
-  var wy=0,x3=0,x2=0;
-  INDS.forEach(function(ind,i){ if(active[i]){ wy+=ind.g; if(ind.g===3)x3++; if(ind.g===2)x2++; } });
+  if(done){ var s=0; DIMS.forEach(function(d){ s+=scores[d.id]*d.w; }); hc=Math.round(s/(TOTAL_W*10)*1000)/10; }
+  var wy=0,x3=0,x2=0,sponsor=false;
+  INDS.forEach(function(ind,i){ if(active[i]){ wy+=ind.g; if(ind.g===3)x3++; if(ind.g===2)x2++; if(ind.name==="Sponsor / champion changed")sponsor=true; } });
   var gs=Math.round((1-wy/23)*1000)/10;
   var tier=1;
-  if(gs<40||x3>=2)tier=4; else if(gs<60||x3>=1||x2>=2)tier=3; else if(gs<80||x2>=1)tier=2;
+  if(gs<40||x3>=2||(sponsor&&x3>=1))tier=4; else if(gs<60||x3>=1||x2>=2)tier=3; else if(gs<80||x2>=1)tier=2;
   // paint
   if(hc===null){ el("hcVal").innerHTML="–<small>/100</small>"; el("hcFill").style.width="0%";
     el("hcBand").textContent="Score all six dimensions to compute."; el("rHC").textContent="–"; }
@@ -322,7 +321,7 @@ function resultsText(){
     "Governance Score (M17): "+s.gs+"/100\n"+
     "Governance tier (indicative): Tier "+s.tier+" — "+TIERS[s.tier].name+"\n"+
     "Active indicators: "+(names.length?names.join("; "):"none")+"\n"+
-    "Scored under The Fractional Operating Standard v1.0 — fractionaloperatingstandard.com";
+    "Scored under The Fractional Operating Standard v1.1 — fractionaloperatingstandard.com";
 }
 el("copyBtn").addEventListener("click",function(){
   var txt=resultsText();
